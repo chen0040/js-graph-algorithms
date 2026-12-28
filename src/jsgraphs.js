@@ -655,7 +655,6 @@ var jsgraphs = jsgraphs || {};
         this.s = s;
         
         var queue = new jss.Queue();
-        queue.enqueue(s);
         this.marked = [];
         this.edgeTo = [];
         
@@ -664,13 +663,15 @@ var jsgraphs = jsgraphs || {};
             this.edgeTo.push(-1);
         }
         
+        this.marked[s] = true;
+        queue.enqueue(s);
         while (!queue.isEmpty()) {
             var v = queue.dequeue();
-            this.marked[v] = true;
             var adj_v = G.adj(v);
             for (var i = 0; i < adj_v.length; ++i) {
                 var w = adj_v[i];
                 if(!this.marked[w]){
+                    this.marked[w] = true;
                     this.edgeTo[w] = v;
                     queue.enqueue(w);
                 }
